@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Ethics in Computing: Exam Revision</title>
+<style>
+  :root{
+    --paper:#faf7f0; --ink:#1f1d1a; --muted:#6b655c; --line:#e4ddd0;
+    --gold:#c8961e; --green:#1f6b45; --red:#a3322a; --card:#ffffff;
+    --good-bg:#e7f3ec; --bad-bg:#f8e6e4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .stripe{height:10px;background:repeating-linear-gradient(90deg,
+    var(--gold) 0 40px,var(--green) 40px 56px,var(--red) 56px 66px,#111 66px 72px,var(--gold) 72px 80px)}
+  header.hero{padding:36px 20px 26px;text-align:center;border-bottom:1px solid var(--line)}
+  header.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 8px}
+  header.hero p{margin:0 auto;max-width:680px;color:var(--muted)}
+  nav.tabs{position:sticky;top:0;z-index:5;background:rgba(250,247,240,.96);
+    border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:10px;flex-wrap:wrap}
+  nav.tabs a{color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.92rem}
+  nav.tabs a:hover{border-color:var(--gold)}
+  main{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:1.6rem;margin:40px 0 14px}
+  h2:first-child{margin-top:8px}
+  .toolbar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;margin-bottom:18px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:7px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+  .seg button.on{background:var(--ink);color:#fff}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+  .btn:hover{border-color:var(--gold)}
+  .score{margin-left:auto;font-weight:600}
+  .score span{color:var(--green)}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+  .chip.on{background:var(--gold);border-color:var(--gold);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin-bottom:14px}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .num{font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:1px 8px;font-size:.85rem}
+  .tag{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .q{margin:0 0 12px;font-weight:500}
+  .opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .opt{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:10px 12px;cursor:pointer;font:inherit;display:flex;gap:10px;line-height:1.45}
+  .opt:hover:not([disabled]){border-color:var(--gold)}
+  .opt b{flex:0 0 auto;width:22px}
+  .opt.right{background:var(--good-bg);border-color:var(--green)}
+  .opt.wrong{background:var(--bad-bg);border-color:var(--red)}
+  .opt[disabled]{cursor:default}
+  .exp{margin-top:12px;border-left:4px solid var(--green);background:#f6faf7;padding:10px 14px;border-radius:0 10px 10px 0}
+  .exp p{margin:4px 0}
+  .ans{font-weight:700;color:var(--green)}
+  .trap{color:var(--red)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
+  @media (max-width:520px){.grid{grid-template-columns:1fr}}
+  .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .box h3{margin:0 0 10px;font-size:1.05rem;font-family:Georgia,"Times New Roman",serif}
+  .box ul{margin:0;padding-left:18px}
+  .box li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f3eee3;font-weight:600}
+  .wide{grid-column:1/-1}
+  .k{font-weight:700;color:var(--green)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px 40px}
+  @media print{
+    nav.tabs,.toolbar{display:none}
+    .card,.box{break-inside:avoid}
+    .exp{display:block!important}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header class="hero">
+  <h1>Social Ethics in Computing: Exam Revision</h1>
+  <p>30 practice questions on Ghanaian IP law, open source licences, cybercrime and AI ethics, with answers, reasons, common traps and a one page cheat sheet.</p>
+</header>
+<nav class="tabs">
+  <a href="#practice">Practice questions</a>
+  <a href="#cheat">Cheat sheet</a>
+  <a href="#key">Answer key</a>
+</nav>
+
+<main>
+<section id="practice">
+  <h2>Practice questions</h2>
+  <div class="toolbar">
+    <div class="row">
+      <div class="seg" role="group" aria-label="Mode">
+        <button id="mPractice" class="on">Practice mode</button>
+        <button id="mRevise">Revise mode (show all)</button>
+      </div>
+      <button class="btn" id="shuffle">Shuffle</button>
+      <button class="btn" id="reset">Reset</button>
+      <div class="score" id="score">Score: <span>0</span> / 0</div>
+    </div>
+    <div class="row" id="chips"></div>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="cheat">
+  <h2>Cheat sheet</h2>
+  <div class="grid">
+
+    <div class="box wide">
+      <h3>Ghana's key statutes</h3>
+      <table>
+        <tr><th>Act</th><th>Name</th><th>What to remember</th></tr>
+        <tr><td><b>Act 690</b></td><td>Copyright Act, 2005</td><td>Protects literary, artistic and software works automatically. Folklore is vested in the President in trust for the people and managed by the National Folklore Board, so commercial use needs permission and may need a fee. Fair use exception. Works made in the course of employment go to the employer.</td></tr>
+        <tr><td><b>Act 657</b></td><td>Patents Act, 2003</td><td>New, inventive, industrially applicable inventions. Excludes discoveries, scientific theories and mathematical methods, so pure algorithms fail. Requires public disclosure; about 20 years.</td></tr>
+        <tr><td><b>Act 660</b></td><td>Industrial Designs Act, 2003</td><td>How a product looks: shape, configuration, pattern, ornament.</td></tr>
+        <tr><td><b>Act 664</b></td><td>Trade Marks Act, 2004</td><td>Brand names, logos and signs that show where goods come from.</td></tr>
+        <tr><td><b>Act 772</b></td><td>Electronic Transactions Act, 2008</td><td>Electronic transactions and records, plus offences such as electronic fraud and unauthorised access.</td></tr>
+        <tr><td><b>Act 1038</b></td><td>Cybersecurity Act, 2020</td><td>Created the Cyber Security Authority (CSA). Licenses cybersecurity service providers and accredits professionals. Protects critical information infrastructure. Main cybercrime law.</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h3>Which IP right fits?</h3>
+      <ul>
+        <li><b>How it works</b> (technical invention): patent. Must be disclosed publicly.</li>
+        <li><b>How it looks</b>: industrial design.</li>
+        <li><b>Whose brand it is</b>: trademark.</li>
+        <li><b>The expression</b> (code, text, art, UI screens): copyright. Automatic, no registration.</li>
+        <li><b>Secret know how</b> (databases, recipes, methods): trade secret. Lasts while secret, but gives no protection against reverse engineering or independent discovery.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Open source licence ladder</h3>
+      <table>
+        <tr><th>Licence</th><th>Rule</th></tr>
+        <tr><td><b>MIT</b></td><td>Permissive. Keep the copyright notice; closed source is fine.</td></tr>
+        <tr><td><b>Apache 2.0</b></td><td>Permissive plus an explicit patent grant.</td></tr>
+        <tr><td><b>LGPL</b></td><td>Weak copyleft. Link from proprietary code freely, but changes to the library itself stay LGPL.</td></tr>
+        <tr><td><b>GPL v3</b></td><td>Strong copyleft. Distribute a combined work and the whole thing must be GPL with source.</td></tr>
+        <tr><td><b>AGPL v3</b></td><td>GPL plus a network clause: users of a web service are entitled to the source.</td></tr>
+      </table>
+      <p style="margin:10px 0 0;color:var(--muted)">The further down the ladder, the more you must share.</p>
+    </div>
+
+    <div class="box">
+      <h3>Cybercrime map</h3>
+      <ul>
+        <li><b>Organised criminals</b>: money.</li>
+        <li><b>Hacktivists</b>: political or social cause (DDoS, leaks).</li>
+        <li><b>State actors</b>: espionage and strategic advantage.</li>
+        <li><b>Insiders</b>: abuse legitimate access (fired staff, bribed staff).</li>
+        <li><b>Novices</b>: curiosity and status.</li>
+      </ul>
+      <p style="margin:10px 0 4px"><b>Role of the computer</b></p>
+      <ul>
+        <li><b>Target</b>: the system itself is attacked (ransomware, hacking).</li>
+        <li><b>Tool</b>: used to commit a traditional crime (fraud, scams, extortion).</li>
+        <li><b>Store of evidence</b>: holds records of a crime.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Mobile money fraud types</h3>
+      <ul>
+        <li><b>Phishing / social engineering</b>: the victim is tricked into giving a PIN (SMS is smishing, calls are vishing).</li>
+        <li><b>SIM swap fraud</b>: the criminal gets the victim's number on a new SIM and intercepts OTPs.</li>
+        <li><b>Agent or insider fraud</b>: staff bypass verification checks, often for a bribe.</li>
+        <li><b>Romance scam</b>: fake profile and story; the computer is a tool.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Cases to know</h3>
+      <ul>
+        <li><b>Thaler v Perlmutter</b> (D.C. Cir., 2025): copyright needs a human author; AI only works are refused.</li>
+        <li><b>Zarya of the Dawn</b> (US Copyright Office, 2023): human text and arrangement protected, AI images not.</li>
+        <li><b>Alice Corp v CLS Bank</b> (US Supreme Court, 2014): an abstract idea plus “do it on a computer” is not patentable; two step test.</li>
+        <li><b>New York Times v OpenAI and Microsoft</b> (filed 2023): AI training on articles; idea and expression; fair use.</li>
+        <li><b>Bowers v Baystate</b> (Fed. Cir., 2003): licence terms banning reverse engineering can be enforced.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Principles that unlock many questions</h3>
+      <ul>
+        <li>Copyright protects expression, not ideas or facts.</li>
+        <li>Plagiarism is an academic offence; infringement is a legal one. They are not the same.</li>
+        <li>Fair use factors: purpose, nature of the work, amount taken, effect on the market.</li>
+        <li>Folklore in Ghana is not free public domain material.</li>
+        <li>Responsible disclosure: tell the vendor privately, allow time to fix, then publish.</li>
+        <li>Never exploit a bug to “prove” it; that is itself an offence.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Exam technique: spot the trigger word</h3>
+      <ul>
+        <li><b>“entire”, “whole book”</b>: amount taken (fair use).</li>
+        <li><b>“protest”, “policy”, “cause”</b>: hacktivists.</li>
+        <li><b>“the look”, “shape”, “ornamental”</b>: industrial design.</li>
+        <li><b>“do not want to publish”</b>: trade secret.</li>
+        <li><b>“web service”, “subscription”</b> plus AGPL: network clause.</li>
+        <li><b>“fired”, “bribed”, “employee”</b>: insider threat.</li>
+        <li><b>“adinkra”, “kente”</b>: Act 690 folklore and the National Folklore Board.</li>
+        <li><b>“algorithm”, “mathematical method”</b>: not patentable.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="key">
+  <h2>Answer key at a glance</h2>
+  <div class="box">
+    <table id="keyTable"><tr><th>Q</th><th>Answer</th><th>Key idea</th></tr></table>
+  </div>
+</section>
+</main>
+
+<footer>Revision aid built from your course questions. Check final wording against your lecture slides.</footer>
+
+<script>
+const TOPICS = {
+  copyright: "Copyright and folklore",
+  ip: "Patents, designs and secrets",
+  oss: "Open source licences",
+  cyber: "Cybercrime and security",
+  ai: "AI and academic ethics"
+};
+
+const Q = [
+{n:1,t:["oss","copyright"],a:1,key:"MIT: keep the notice. Folklore: Board permission.",
+q:"Kofi, a student, builds a mobile app for a class project. He uses a snippet of code he found on GitHub licensed under the MIT License. He also incorporates a popular adinkra symbol into the app's logo. According to Ghanaian IP law, which statement is most accurate regarding his legal obligations?",
+o:["He must open source his entire app because he used code from GitHub, and he must pay a fee to the President for the adinkra symbol.",
+"He can keep his app's source code closed, provided he retains the original copyright notice for the MIT licensed snippet. He may need permission from the National Folklore Board for the adinkra symbol if used commercially.",
+"He can keep his app closed source and use the adinkra symbol freely, as it is traditional heritage and not owned by anyone.",
+"He must change the adinkra symbol to a patented invention and is not required to credit the GitHub author under the MIT licence."],
+why:"MIT is a permissive licence: your own code can stay closed, as long as the original copyright and permission notice stays with the snippet. Adinkra symbols are folklore under Act 690, vested in the President on behalf of the people and managed by the National Folklore Board, so commercial use needs the Board's permission.",
+trap:"Option A treats MIT as copyleft, and fees go through the Board, not to the President personally."},
+
+{n:2,t:["ip"],a:1,key:"Pure algorithms are excluded from patents (Act 657).",
+q:"A Ghanaian startup, FarmTech, develops a unique algorithm that predicts crop yields based on weather patterns. It is a novel mathematical method with a highly useful technical effect in agriculture. The founders want to protect it as strongly as possible. What is the most significant hurdle they will face?",
+o:["They can easily get a patent because it is a new and useful invention, though they must disclose the algorithm publicly.",
+"They cannot patent it because pure algorithms are generally excluded from patentability, even if they have a technical application.",
+"They can get a trademark for the algorithm to prevent others from using the underlying mathematical method.",
+"They can protect it as a trade secret, but this offers no protection if a competitor reverse engineers the algorithm from the app's behaviour."],
+why:"The strongest protection would be a patent, but the Patents Act, 2003 (Act 657) says discoveries, scientific theories and mathematical methods are not inventions. Being new and useful does not save a pure algorithm.",
+trap:"D is a true statement about trade secrets, but it is not the biggest hurdle to the strongest protection."},
+
+{n:3,t:["copyright"],a:1,key:"Folklore is vested in the President; commercial use needs permission.",
+q:"Esi, a graphic designer, creates a digital artwork inspired by traditional kente cloth patterns and sells prints online. The National Folklore Board claims she owes fees for commercial use of folklore. Esi argues her work is an original expression, not a direct copy. Which argument is most relevant to the Board's claim under Act 690?",
+o:["Esi is correct; folklore is in the public domain and cannot be owned, so she owes no fees.",
+"The Board's claim is valid because Act 690 vests folklore in the President, and any commercial use of traditional designs requires permission, regardless of artistic interpretation.",
+"Esi's work is protected as a derivative work, and she automatically owns the copyright, so the Board has no claim.",
+"The Board can only claim fees if Esi copied the exact pattern, not just the style, as copyright protects expression, not ideas."],
+why:"The question asks what supports the Board. Act 690 vests folklore in the President in trust for the people, and commercial use of folklore needs the Board's permission. Kente is a textbook example of Ghanaian folklore.",
+trap:"Esi may own copyright in her own creative additions, but that does not cancel the Board's claim over the traditional material."},
+
+{n:4,t:["cyber"],a:0,key:"Computer as target; insider threat; Act 1038.",
+q:"A hospital in Accra suffers a ransomware attack. The attackers encrypt patient records and demand payment in cryptocurrency. The IT director discovers that a former employee, fired for misconduct, had left a backdoor in the system. In the context of Ghana's cyber laws, how is this crime best classified?",
+o:["The computer is the target (ransomware) and the former employee is an insider threat. The attack is a crime under Act 1038.",
+"The computer is a tool for extortion, and the former employee is a hacktivist. The crime is primarily a breach of contract.",
+"The computer is a store of evidence, and the former employee is a novice. The case should be handled under Act 772 (electronic transactions).",
+"The crime is a state sponsored act of sabotage, and the hospital should report it."],
+why:"Ransomware attacks the system itself, so the computer is the target. A fired employee using a backdoor left while employed is a classic insider threat. Act 1038 is Ghana's main cybercrime law and protects critical infrastructure such as hospitals.",
+trap:"Act 772 has some cyber offences, but Act 1038 is the primary framework here."},
+
+{n:5,t:["cyber"],a:1,key:"Social engineering (phishing); Acts 772 and 1038.",
+q:"Kwame receives an SMS claiming to be from his mobile money provider saying his account is suspended and he should call a number to verify his PIN. A person posing as an agent convinces him to share his PIN, and his account is drained. Which type of cybercrime is this, and which legal framework most directly applies?",
+o:["SIM swap fraud; Act 1038 (Cybersecurity Act).",
+"Social engineering (phishing); Act 772 (Electronic Transactions Act) and Act 1038.",
+"Hacktivism; the Budapest Convention.",
+"Insider fraud; Act 664 (Trademark Act)."],
+why:"Nothing was hacked: Kwame was tricked into handing over his PIN. That is social engineering (smishing, then vishing). Act 772 covers electronic fraud and Act 1038 covers cybercrime more broadly.",
+trap:"SIM swap means the criminal takes over your phone number (see Q14)."},
+
+{n:6,t:["oss"],a:2,key:"AGPL network clause covers web services.",
+q:"Ama is building a web application using an AGPL v3 library for a core feature. She plans to sell subscriptions to her web service and keep her own code proprietary. What is the most critical legal risk she faces?",
+o:["She must release her own proprietary code under the AGPL because the library is a derivative work.",
+"She is not allowed to use AGPL libraries in commercial software at all.",
+"The AGPL requires her to provide the source code of the AGPL library to her users, but not necessarily her own code, unless it's a derivative work. However, if her service is a network service, she may be required to offer the source of the entire combined work to users.",
+"She only needs to keep the copyright notice for the AGPL library, as it is a permissive licence."],
+why:"The AGPL closes the “SaaS loophole”. Under the GPL, sharing source is triggered by distribution. Section 13 of the AGPL also triggers it when users interact with the software over a network, which is exactly what a paid web service is.",
+trap:"A gets it backwards: her app may become a derivative of the library, not the reverse. The AGPL does allow commercial use."},
+
+{n:7,t:["copyright"],a:3,key:"Employer owns works made in the course of employment.",
+q:"The University of Ghana is developing a student portal. A lecturer writes a key algorithm for course recommendation. The IP policy is unclear, but the lecturer used university resources and time. A private company wants to buy the portal and close the source. Under Ghanaian law, who is the likely first owner of the copyright in the code?",
+o:["The lecturer, because they are the author and creator of the algorithm.",
+"The students, if they contributed to the code, as they are the end users.",
+"The private company, as soon as they buy the portal.",
+"The university, under the “work made for hire” doctrine, if the lecturer created it within the scope of their employment."],
+why:"Under Act 690, copyright in a work created in the course of employment goes to the employer unless an agreement says otherwise. University time and resources, with no clear policy, point to the university.",
+trap:"“Work made for hire” is the US label; Act 690 reaches the same result with its own employment rule. The company only owns the code if it later buys it."},
+
+{n:8,t:["cyber"],a:2,key:"Hacktivists: political cause.",
+q:"A group of hacktivists launches a DDoS attack on the website of Ghana's Electoral Commission to protest a new policy. They do not steal data or demand money. How are these attackers best categorised?",
+o:["Organised criminals, motivated by money.","State actors, motivated by espionage.","Hacktivists, motivated by a political cause.","Novices, motivated by curiosity and status."],
+why:"A protest motive with no theft and no ransom points to a political cause, which defines hacktivism. DDoS is a classic hacktivist tool.",
+trap:""},
+
+{n:9,t:["ai","copyright"],a:1,key:"Human author required; style mimicry and training data.",
+q:"A Ghanaian artist uses a generative AI tool to create an image in the style of a famous living Ghanaian painter, then tries to copyright the AI generated image. What is the most likely outcome under current US law, and what is the key ethical issue?",
+o:["The artist will get copyright because they wrote the prompt, which is an expression of their personality. The ethical issue is plagiarism.",
+"The artist will not get copyright because a human author is required. The ethical issue is the potential to mimic a living artist's style and the unauthorised use of training data.",
+"The artist will get copyright because the AI is just a tool, like a brush. The ethical issue is the patentability of the AI algorithm.",
+"The artist will not get copyright, but the AI company will own the copyright. The ethical issue is trade secret misappropriation."],
+why:"US practice (Copyright Office guidance 2023, Thaler v Perlmutter) requires a human author, and a prompt alone is not authorship. Ethically, imitating a living artist's style can take their market and recognition, and training data is often used without consent or payment.",
+trap:"The AI company does not get copyright either."},
+
+{n:10,t:["cyber","ai"],a:1,key:"Responsible disclosure: private report, time to fix.",
+q:"Kojo, a software engineer, discovers a critical vulnerability in a major telecom company's mobile money app and wants to disclose it ethically. According to responsible disclosure principles, what should he do first?",
+o:["Immediately publish the vulnerability on social media to force the company to act quickly.",
+"Contact the company privately, provide details of the vulnerability, and give them a reasonable timeframe to fix it before any public disclosure.",
+"Sell the vulnerability to the highest bidder on the dark web.",
+"Use the vulnerability to transfer a small amount of money to his own account to prove it exists, then report it."],
+why:"Responsible (coordinated) disclosure means a private report with details, a reasonable deadline (often about 90 days), then public disclosure. It protects users while still pushing for a fix.",
+trap:"D is unauthorised access and theft under Acts 772 and 1038, whatever the amount."},
+
+{n:11,t:["copyright"],a:2,key:"Amount taken: the whole book.",
+q:"Under Act 690, a student photocopies an entire textbook to avoid buying it and argues this is for “study and research”. Which fair use factor is most likely to weigh against the student?",
+o:["The purpose of the use (educational).","The nature of the work (factual).","The amount of the work taken (the whole book).","The effect on the market for the original work (it replaces sales)."],
+why:"Fair use weighs purpose, nature, amount and market effect. Education favours the student, but copying the entire book is what most clearly defeats the claim: study exceptions cover extracts, not whole works.",
+trap:"D also weighs against the student, and US courts often call market effect the most important factor, but the question is built around the word “entire”."},
+
+{n:12,t:["ip"],a:2,key:"Industrial design (Act 660) protects the look.",
+q:"A company in Ghana develops a new type of solar panel and wants to protect its “look”: its specific shape and ornamental design, so competitors cannot make identical looking panels. Which form of IP is most appropriate?",
+o:["A patent under Act 657.","A trademark under Act 664.","An industrial design under Act 660.","A copyright under Act 690."],
+why:"An industrial design protects appearance: shape, configuration, pattern or ornament.",
+trap:"A patent protects how it works; a trademark protects brand signs."},
+
+{n:13,t:["oss"],a:2,key:"GPL copyleft covers the whole combined work.",
+q:"A programmer uses a code snippet from a GPL v3 licensed project in a new software tool and wants to sell it as a proprietary, closed source product. What is the legal consequence under the GPL v3?",
+o:["They can sell it as closed source as long as they provide the source code for the GPL snippet separately.",
+"They cannot use GPL code at all in a commercial product.",
+"The entire new tool must be licensed under GPL v3 and the source code must be made available to anyone who receives the software.",
+"They only need to include the GPL licence text in their documentation."],
+why:"GPL v3 is strong copyleft: distribute a work that includes GPL code and the whole combined work must be GPL, with source available to everyone who receives it.",
+trap:"The GPL allows selling; it just requires sharing the source and the same freedoms."},
+
+{n:14,t:["cyber"],a:2,key:"SIM swap fraud.",
+q:"A criminal steals a person's identity and convinces a mobile money agent to swap the victim's SIM card for a new one, then uses the new SIM to intercept OTPs and drain the victim's mobile money account. This attack is best described as:",
+o:["Phishing.","Ransomware.","SIM swap fraud.","A denial of service attack."],
+why:"The criminal gets the victim's number moved to a new SIM and then receives the one time passwords.",
+trap:"Compare Q5, where the victim gave away his PIN himself (phishing)."},
+
+{n:15,t:["oss"],a:1,key:"Apache 2.0: permissive plus patent grant.",
+q:"A tech company is choosing a licence for a new open source project. They want wide adoption, including by companies that may not want to share their own code, and they want any related patents they hold to be licensed to users. Which licence best fits?",
+o:["MIT License.","Apache 2.0 License.","GPL v3 License.","AGPL License."],
+why:"Apache 2.0 is permissive, which makes corporate adoption easy, and it includes an explicit patent licence from every contributor.",
+trap:"MIT is permissive but silent on patents; GPL and AGPL put off companies that will not share code."},
+
+{n:16,t:["ai"],a:1,key:"Undisclosed AI writing is academic misconduct.",
+q:"A student uses ChatGPT to write an essay and submits it without disclosure. The lecturer suspects this and runs it through an AI detector. How should this be classified?",
+o:["A breach of copyright law under Act 690.",
+"A case of academic misconduct (plagiarism), as undisclosed AI written work counts as presenting others' work as your own.",
+"A fair use of AI for educational purposes.",
+"A violation of the Cybersecurity Act 1038."],
+why:"Submitting work you did not write without saying so is academic misconduct, whether the real writer is a person or an AI.",
+trap:"AI output usually has no human author, so there is often no copyright to breach. AI detectors are unreliable as evidence on their own."},
+
+{n:17,t:["copyright"],a:1,key:"UI expression is protected, ideas are not.",
+q:"A young developer in Ghana creates a ride hailing app. He copies the user interface design (screens, layout, icons) from a popular international app but writes all the code himself. Under copyright law, is this an infringement?",
+o:["No, because he wrote the code himself and ideas are not protected.",
+"Yes, because the “expression” of the other app's UI (the specific design and layout) is protected by copyright, and copying it is infringement.",
+"No, because the other app is not registered in Ghana.",
+"Yes, but only if he also copied the source code, not just the design."],
+why:"Copyright protects expression, not ideas. The idea of a ride hailing app is free; the specific screens, icons and layout are protected expression, even if every line of code is new.",
+trap:"Copyright is automatic and, through the Berne Convention, protects foreign works in Ghana."},
+
+{n:18,t:["cyber"],a:1,key:"Hacktivists (environmental protest).",
+q:"A hacker group leaks sensitive customer data from a Ghanaian bank to protest the bank's investment in fossil fuels. Which category of attacker does this best describe?",
+o:["Organised criminals.","Hacktivists.","State actors.","Insiders."],
+why:"The motive is political and environmental protest, so they are hacktivists, as in Q8.",
+trap:"Organised criminals would sell the data or demand a ransom."},
+
+{n:19,t:["cyber"],a:1,key:"CSA licensing and accreditation under Act 1038.",
+q:"Ghana's Cybersecurity Act, 2020 (Act 1038) established the Cyber Security Authority (CSA), which regulates cybersecurity service providers. A private company offers cybersecurity auditing services in Ghana. What is the most likely legal requirement?",
+o:["They must only use open source software for their audits.",
+"They must be licensed or accredited by the CSA to operate legally.",
+"They only need to register with the Copyright Office under Act 690.",
+"They are exempt from CSA oversight because they are a private entity."],
+why:"Act 1038 requires cybersecurity service providers to be licensed by the CSA, and professionals and establishments to be accredited.",
+trap:"Private companies are exactly who the licensing rules target."},
+
+{n:20,t:["oss"],a:2,key:"LGPL: weak copyleft for libraries.",
+q:"A developer is choosing a licence for a new library. They want others to use it in their own projects, even proprietary ones, but want any modifications to the library itself to remain open source. Which licence is most suitable?",
+o:["MIT License (Permissive).","Apache 2.0 License (Permissive).","LGPL (Weak Copyleft).","GPL v3 (Strong Copyleft)."],
+why:"The LGPL lets anyone link to the library, even from proprietary code, but changes to the library itself must stay under the LGPL.",
+trap:"MIT and Apache would let changes stay closed; GPL would force whole projects open."},
+
+{n:21,t:["ai","copyright"],a:0,key:"Idea and expression dichotomy.",
+q:"The New York Times sues OpenAI and Microsoft for copyright infringement, alleging their AI models were trained on NYT articles without permission. The core of this legal battle centres on which key IP principle?",
+o:["The idea and expression dichotomy: whether the AI is reproducing the “expression” of the articles or just the “facts and ideas” within them.",
+"Trademark dilution: whether the AI output confuses consumers about the source of the news.",
+"Patentability of AI algorithms under the Alice v CLS Bank ruling.",
+"Trade secret misappropriation for the training data."],
+why:"News facts are free, but the writing is protected expression. The NYT says models can reproduce articles almost word for word; OpenAI says training learns facts and patterns and is fair use.",
+trap:"The complaint does include a trademark claim, but it is not the core of the case."},
+
+{n:22,t:["cyber"],a:1,key:"Insider threat enabling agent fraud.",
+q:"An employee of a mobile money company is bribed by a fraudster to approve cash out transactions without proper customer verification checks. This is an example of:",
+o:["An external hacktivist attack.","An insider threat enabling agent fraud.","A state sponsored cyber operation.","A SIM swap attack."],
+why:"An employee abusing legitimate access after taking a bribe is an insider threat, and it enables agent fraud.",
+trap:""},
+
+{n:23,t:["ip"],a:1,key:"Alice narrowed software patents.",
+q:"The Alice v CLS Bank (2014) US Supreme Court decision is significant for software patents because it:",
+o:["Allowed patents for pure algorithms and business methods.",
+"Narrowed the scope of software patents, making it harder to patent abstract ideas implemented on a computer.",
+"Ruled that software cannot be patented at all.",
+"Extended patent terms for software inventions to 20 years."],
+why:"Alice held that an abstract idea plus “do it on a computer” is not patentable, and set a two step test: is the claim directed to an abstract idea, and if so, does it add an inventive concept?",
+trap:"Software can still be patented if it makes a genuine technical improvement."},
+
+{n:24,t:["ai","copyright"],a:1,key:"Plagiarism is not the same as infringement.",
+q:"A student includes a short, properly cited quote from a book, and also paraphrases a paragraph from a Wikipedia article without citation. Which action violates academic integrity but may not be copyright infringement?",
+o:["The quote, because it is too short to be protected by copyright.",
+"The paraphrase from Wikipedia, because it is plagiarism (failing to cite), even though it may fall under fair use or fair dealing for copyright.",
+"Neither action, as both are for educational purposes.",
+"Both actions, because any copying without payment is copyright infringement."],
+why:"Plagiarism is an academic offence (not citing); infringement is a legal one (copying protected expression). A paraphrase changes the expression, so it may not infringe, but leaving out the citation is still plagiarism.",
+trap:"The cited quote breaks no rule."},
+
+{n:25,t:["oss"],a:1,key:"LGPL: changes to the library must be shared.",
+q:"A company in Ghana is developing a new operating system using an LGPL library, and modifies the library's code to improve performance. Under the LGPL, what are their obligations regarding these modifications?",
+o:["They can keep their modifications private because the library is only linked, not integrated.",
+"They must release the modified library's source code under the LGPL licence.",
+"They must release their entire operating system's source code under the GPL.",
+"They only need to provide the original LGPL library's source code, not their modifications."],
+why:"Under the LGPL, the company's own OS code can stay proprietary, but changes to the library itself must be released under the LGPL when the software is distributed.",
+trap:"C is what the full GPL would require."},
+
+{n:26,t:["cyber"],a:1,key:"Computer as a tool for fraud.",
+q:"A victim of a romance scam in Ghana is tricked into sending money to a criminal's mobile money wallet. The criminal used a fake profile and a fraudulent story. What is the primary role of the computer in this crime?",
+o:["The computer is the target (the victim's phone was hacked).",
+"The computer is a tool for fraud and deception.",
+"The computer is a store of evidence for the offline crime of theft.",
+"The computer is irrelevant; it is a purely offline crime."],
+why:"Nothing was hacked. A fake profile and mobile money were used to deceive the victim, so the computer is a tool used to commit a traditional crime (fraud).",
+trap:"Chats and records become evidence, but that is a secondary role."},
+
+{n:27,t:["copyright"],a:2,key:"Folklore Board permission and possible fee.",
+q:"Act 690 vests folklore in the President on behalf of the people. A Ghanaian fashion designer wants to use a traditional adinkra symbol in a new clothing line for commercial sale. What is the most legally sound advice?",
+o:["The designer can use the symbol freely because it is part of national heritage.",
+"The designer should apply for a patent on the clothing design.",
+"The designer must seek permission from the National Folklore Board and potentially pay a fee for commercial use.",
+"The designer can use the symbol if they modify it slightly to make it an original work."],
+why:"Same rule as Q1 and Q3: commercial use of folklore needs the National Folklore Board's permission and may involve a fee.",
+trap:"Small changes do not escape the folklore provisions, and patents do not cover how clothing looks."},
+
+{n:28,t:["ip","copyright"],a:1,key:"Breach of the licence contract.",
+q:"A company's software licence says: “You may not reverse engineer, decompile, or disassemble the software.” A competitor buys the software and reverse engineers it to understand its algorithms. This action is:",
+o:["Legal, because reverse engineering is a form of fair use for research.",
+"A breach of contract and potentially copyright infringement under the licence terms.",
+"Legal, because algorithms cannot be protected by copyright.",
+"Only illegal if the competitor then copies the code directly."],
+why:"The competitor accepted a licence that bans reverse engineering, so doing it is a breach of contract. Decompiling also copies code, which may infringe. Courts have enforced such clauses (Bowers v Baystate).",
+trap:"Algorithms as ideas are not protected by copyright, but that does not cancel the contract."},
+
+{n:29,t:["ai"],a:1,key:"Thaler: human authorship required.",
+q:"Following Thaler v Perlmutter (2025), a Ghanaian artist submits an image generated solely by AI, from a simple prompt with no human editing, to the Copyright Office for registration. What is the most likely decision?",
+o:["The registration will be granted because the artist wrote the prompt.",
+"The registration will be refused because a human author is required for copyright.",
+"The registration will be granted to the AI company that created the model.",
+"The registration will be granted, but the copyright term will be shorter."],
+why:"Thaler v Perlmutter (D.C. Cir., 2025) confirmed that copyright requires human authorship, so AI only output from a simple prompt cannot be registered.",
+trap:"There is no shorter term for AI works; they get no copyright at all."},
+
+{n:30,t:["ip"],a:3,key:"Trade secret: keep it confidential.",
+q:"A software company in Ghana wants to protect its new customer database. They do not want to publish how the data is organised and queried, as that would help competitors. What form of IP is best suited?",
+o:["A patent, because the database structure is a new and useful invention.",
+"A copyright, because the data is original expression.",
+"A trademark, to identify the database as belonging to the company.",
+"A trade secret, as it is confidential business information that provides a competitive edge."],
+why:"The company wants secrecy. A trade secret lasts as long as the information stays confidential and is reasonably protected, for example with access controls and NDAs.",
+trap:"A patent requires public disclosure, the opposite of what they want."}
+];
+
+const L = ["A","B","C","D"];
+let mode = "practice", filter = "all", order = Q.map((_,i)=>i), answers = {};
+const list = document.getElementById("list");
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function render(){
+  list.innerHTML = "";
+  order.forEach(i=>{
+    const d = Q[i];
+    if(filter!=="all" && !d.t.includes(filter)) return;
+    const chosen = answers[d.n];
+    const done = mode==="revise" || chosen!==undefined;
+    const opts = d.o.map((o,j)=>{
+      let cls = "opt";
+      if(done && j===d.a) cls += " right";
+      if(mode==="practice" && chosen===j && j!==d.a) cls += " wrong";
+      return `<li><button class="${cls}" data-n="${d.n}" data-j="${j}" ${done?"disabled":""}><b>${L[j]}</b><span>${esc(o)}</span></button></li>`;
+    }).join("");
+    let verdict = "";
+    if(mode==="practice" && chosen!==undefined){
+      verdict = chosen===d.a ? "Correct. " : `Not quite, you chose ${L[chosen]}. `;
+    }
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `<div class="meta"><span class="num">Q${d.n}</span>${d.t.map(t=>`<span class="tag">${TOPICS[t]}</span>`).join("")}</div>
+      <p class="q">${esc(d.q)}</p><ol class="opts">${opts}</ol>
+      <div class="exp" ${done?"":"hidden"}>
+        <p class="ans">${verdict}Answer: ${L[d.a]}</p>
+        <p>${esc(d.why)}</p>
+        ${d.trap?`<p class="trap"><b>Watch out:</b> ${esc(d.trap)}</p>`:""}
+      </div>`;
+    list.appendChild(card);
+  });
+  updateScore();
+}
+
+function updateScore(){
+  const done = Object.keys(answers);
+  const right = done.filter(n=>answers[n]===Q.find(q=>q.n==n).a).length;
+  document.getElementById("score").innerHTML = `Score: <span>${right}</span> / ${done.length} answered (of ${Q.length})`;
+}
+
+list.addEventListener("click", e=>{
+  const b = e.target.closest(".opt");
+  if(!b || b.disabled || mode!=="practice") return;
+  answers[+b.dataset.n] = +b.dataset.j;
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0,y);
+});
+
+function setMode(m){
+  mode = m;
+  document.getElementById("mPractice").classList.toggle("on", m==="practice");
+  document.getElementById("mRevise").classList.toggle("on", m==="revise");
+  render();
+}
+document.getElementById("mPractice").onclick = ()=>setMode("practice");
+document.getElementById("mRevise").onclick = ()=>setMode("revise");
+document.getElementById("shuffle").onclick = ()=>{
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  render();
+};
+document.getElementById("reset").onclick = ()=>{answers = {}; order = Q.map((_,i)=>i); render();};
+
+const chips = document.getElementById("chips");
+[["all","All topics"],...Object.entries(TOPICS)].forEach(([k,v])=>{
+  const c = document.createElement("button");
+  c.className = "chip" + (k==="all"?" on":"");
+  c.textContent = k==="all" ? `${v} (${Q.length})` : `${v} (${Q.filter(q=>q.t.includes(k)).length})`;
+  c.onclick = ()=>{
+    filter = k;
+    chips.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+    c.classList.add("on");
+    render();
+  };
+  chips.appendChild(c);
+});
+
+const kt = document.getElementById("keyTable");
+Q.forEach(d=>{
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>Q${d.n}</td><td class="k">${L[d.a]}</td><td>${esc(d.key)}</td>`;
+  kt.appendChild(tr);
+});
+
+render();
+</script>
+</body>
+</html>
